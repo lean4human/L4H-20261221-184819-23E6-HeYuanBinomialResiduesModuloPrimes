@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "dc9a6175d5e5c1d7a09270e6f37690e2620e18fd9521cb3fac46d97710923174",
-      "source": {
-        "revision": "109657de9078b30d3fe9488433a037e70d8e76df",
-        "path": "README.md",
-        "sha256": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff",
-        "authors": [
-          "Yuqing He",
-          "Pingzhi Yuan"
-        ],
-        "locator": "Problem Three dot Six on printed page four hundred thirty-eight. The definition is at the beginning of Section Three on the preceding page.",
-        "prior_credit": "He and Yuan establish multiplicative closure and occurrence of zero in Section Three. Their Theorem Three dot Eight and Propositions Three dot Nine and Three dot Ten identify parameter families in which every residue occurs. The introduction credits Vsemirnov with examples in which the residue set is proper. An independent review for this import derived a finite membership criterion covering every admissible triple. The derivation uses Lucas’s theorem, recalled in Lemma Two dot One, and counts the states of digitwise multiplication in the prime base. Membership is equivalent to occurrence at a positive index strictly below the prime raised to twice the product of the prime and the two index multipliers. In the original topic report, loning gave a complete Lean proof. ElonSG independently proved a sharper bound in the first comment. Both contributions are licensed under CC BY 4.0. Applying the classification in the report to each permitted residue verified the corrected target locally. These references record prior work only. Site proof credit is tracked separately.\n\nHe 与 Yuan 在第三节给出乘法封闭、零值出现及若干覆盖全部余数的情形，并引用 Vsemirnov 的反例。原题独立复核使用 Lucas 定理和有限状态计数得到判据。原报告中 loning 给出完整 Lean 证明，首条评论中 ElonSG 独立给出更小的上界，两份成果均依 CC BY 4.0 授权。本地重放将原报告的分类应用于每个允许余数，覆盖修订命题的两个方向。本站首解按独立核验回执记录。"
-      },
       "reading": {
         "en": {
           "statement": "Let $a>b>0$ be integers and let $p$ be a prime with $p\\nmid a$. With both shifts zero, He and Yuan write\n$$\nA(a,b)=\\left\\{\\binom{an}{bn}\\bmod p : n\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\nDetermine $A(a,b)$ for every such triple $(a,b,p)$ by proving the following finite classification for each integer $0\\le r<p$.\n$$\nr\\in A(a,b)\n\\quad\\Longleftrightarrow\\quad\n\\exists m\\in\\mathbb{Z}_{>0}\\;\\left(m<p^{2abp}\\ \\land\\ \\binom{am}{bm}\\equiv r\\pmod p\\right).\n$$",
@@ -36,7 +23,44 @@
           "title": "He 与 Yuan 关于二项式系数模素数的剩余类问题",
           "value": "有限成员判据确定每组允许的二项式指标与素数模数所对应的完整剩余类集合，也覆盖论文所处理参数族之外的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero remains a possible residue. The old counterexample with r equal to p is outside both directions.",
+        "correspondence": {
+          "conclusion": "Some positive index attains the residue exactly when a positive index strictly below the stated exponential bound attains it.",
+          "correspondence": "All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p. The residue inequality governs both directions of the membership test. Coprimality follows from primality and nondivisibility.",
+          "definitions": "Nat.choose implements the unshifted binomial coefficient. Both indices start at one and remainders use the same prime.",
+          "hypotheses": "The residue inequality governs both directions of the membership test. Coprimality follows from primality and nondivisibility.",
+          "reviewer": "site-review-36hMZCvvRZ3-X_740yL5DyXvcNeNosQMRSX-Pud7ncs",
+          "scope": "He and Yuan ask for the set in Problem 3.6. The finite test is the formalization's proposed characterization, not a theorem attributed to that paper. Yuqing He and Pingzhi Yuan posed Problem 3.6. The original review identified the criterion. The proofs by loning and ElonSG are credited separately under CC BY 4.0.",
+          "source_statement": "Let $a>b>0$ be integers and let $p$ be a prime with $p\\nmid a$. With both shifts zero, He and Yuan write\n$$\nA(a,b)=\\left\\{\\binom{an}{bn}\\bmod p : n\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\nDetermine $A(a,b)$ for every such triple $(a,b,p)$ by proving the following finite classification for each integer $0\\le r<p$.\n$$\nr\\in A(a,b)\n\\quad\\Longleftrightarrow\\quad\n\\exists m\\in\\mathbb{Z}_{>0}\\;\\left(m<p^{2abp}\\ \\land\\ \\binom{am}{bm}\\equiv r\\pmod p\\right).\n$$"
+        },
+        "dependencies": "The statement uses natural powers, remainders and binomial coefficients from Mathlib, with no result imported from another proof.",
+        "domains": "All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p.",
+        "evidence": {
+          "audit_sha256": "15b4684d938f73530ff472d131951e040b83cec3536e09c83963925662019c3e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5152adeb62f11f49b12e6dc95e3eeea6cff06b62cbea5c710f0413d6d0830725"
+        },
+        "nonvacuity": "Take a equal to three, b equal to one and p equal to two. The first index already attains residue one.",
+        "preparer": "site-publication-109657de9078b30d3fe9488433a037e70d8e76df",
+        "reviewer": "site-review-36hMZCvvRZ3-X_740yL5DyXvcNeNosQMRSX-Pud7ncs",
+        "source_sha256": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff",
+        "target_digest": "dc9a6175d5e5c1d7a09270e6f37690e2620e18fd9521cb3fac46d97710923174"
+      },
+      "source": {
+        "authors": [
+          "Yuqing He",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Problem Three dot Six on printed page four hundred thirty-eight. The definition is at the beginning of Section Three on the preceding page.",
+        "path": "README.md",
+        "prior_credit": "He and Yuan establish multiplicative closure and occurrence of zero in Section Three. Their Theorem Three dot Eight and Propositions Three dot Nine and Three dot Ten identify parameter families in which every residue occurs. The introduction credits Vsemirnov with examples in which the residue set is proper. An independent review for this import derived a finite membership criterion covering every admissible triple. The derivation uses Lucas’s theorem, recalled in Lemma Two dot One, and counts the states of digitwise multiplication in the prime base. Membership is equivalent to occurrence at a positive index strictly below the prime raised to twice the product of the prime and the two index multipliers. In the original topic report, loning gave a complete Lean proof. ElonSG independently proved a sharper bound in the first comment. Both contributions are licensed under CC BY 4.0. Applying the classification in the report to each permitted residue verified the corrected target locally. These references record prior work only. Site proof credit is tracked separately.\n\nHe 与 Yuan 在第三节给出乘法封闭、零值出现及若干覆盖全部余数的情形，并引用 Vsemirnov 的反例。原题独立复核使用 Lucas 定理和有限状态计数得到判据。原报告中 loning 给出完整 Lean 证明，首条评论中 ElonSG 独立给出更小的上界，两份成果均依 CC BY 4.0 授权。本地重放将原报告的分类应用于每个允许余数，覆盖修订命题的两个方向。本站首解按独立核验回执记录。",
+        "revision": "109657de9078b30d3fe9488433a037e70d8e76df",
+        "sha256": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff"
+      },
+      "state": "ready",
+      "target_digest": "dc9a6175d5e5c1d7a09270e6f37690e2620e18fd9521cb3fac46d97710923174"
     }
   }
 }
