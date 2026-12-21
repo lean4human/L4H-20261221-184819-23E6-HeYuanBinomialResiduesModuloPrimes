@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero remains a possible residue. The old counterexample with r equal to p is outside both directions.",
+      "clause": "scope",
+      "conclusion": "Some positive index attains the residue exactly when a positive index strictly below the stated exponential bound attains it.",
+      "definitions": "Nat.choose implements the unshifted binomial coefficient. Both indices start at one and remainders use the same prime.",
+      "dependencies": "The statement uses natural powers, remainders and binomial coefficients from Mathlib, with no result imported from another proof.",
+      "hypotheses": "The residue inequality governs both directions of the membership test. Coprimality follows from primality and nondivisibility.",
+      "nonvacuity": "Take a equal to three, b equal to one and p equal to two. The first index already attains residue one.",
+      "quantifiers": "All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p.",
+      "scope_and_credit": "He and Yuan ask for the set in Problem 3.6. The finite test is the formalization's proposed characterization, not a theorem attributed to that paper. Yuqing He and Pingzhi Yuan posed Problem 3.6. The original review identified the criterion. The proofs by loning and ElonSG are credited separately under CC BY 4.0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5152adeb62f11f49b12e6dc95e3eeea6cff06b62cbea5c710f0413d6d0830725",
+  "repository": "lean4human/L4H-20261221-184819-23E6-HeYuanBinomialResiduesModuloPrimes",
+  "reviewer_operation": "site-review-36hMZCvvRZ3-X_740yL5DyXvcNeNosQMRSX-Pud7ncs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "He and Yuan ask for the set in Problem 3.6. The finite test is the formalization's proposed characterization, not a theorem attributed to that paper. All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p. Some positive index attains the residue exactly when a positive index strictly below the stated exponential bound attains it. Zero remains a possible residue. The old counterexample with r equal to p is outside both directions. The report's classification was applied locally for every permitted residue. The independent inRange theorem derives the same claim from a sharper bound.",
+  "source_digest": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff",
+  "target_id": "proposition"
+}
